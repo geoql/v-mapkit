@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 import { nextTick } from 'vue';
 
@@ -40,7 +40,13 @@ describe('VMap', () => {
   });
 
   it('destroys the map on unmount without error and emits map-destroyed', async () => {
-    const wrapper = mount(VMap, { props: { accessToken: 't' } });
+    // Vue Test Utils 2.6 no longer records events emitted during unmount in
+    // `wrapper.emitted()`, so the listener is attached through attrs instead.
+    const onMapDestroyed = vi.fn();
+    const wrapper = mount(VMap, {
+      props: { accessToken: 't' },
+      attrs: { onMapDestroyed },
+    });
     await nextTick();
     await nextTick();
     const created = wrapper.emitted('map')![0][0] as unknown as TestMap;
@@ -49,7 +55,7 @@ describe('VMap', () => {
     expect(() => wrapper.unmount()).not.toThrow();
 
     expect(created.destroy).toHaveBeenCalledTimes(1);
-    expect(wrapper.emitted('map-destroyed')).toBeTruthy();
+    expect(onMapDestroyed).toHaveBeenCalledWith(true);
   });
 
   it('removes all event listeners on unmount', async () => {
