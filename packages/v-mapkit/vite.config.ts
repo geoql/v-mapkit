@@ -22,7 +22,7 @@ export default defineConfig({
     format: ['esm'],
     platform: 'neutral',
     sourcemap: true,
-    dts: { vue: true },
+    dts: { tsc: { vue: true } },
     plugins: [Vue({ isProduction: true })],
     deps: {
       neverBundle: ['vue', '@vueuse/core'],
