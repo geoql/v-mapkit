@@ -123,3 +123,6 @@ minimumReleaseAgeExclude:
 permissions:
   nuxt-og-image:
     skills: false
+
+patchedDependencies:
+  "@nuxt/content@3.17.0": patches/@nuxt__content@3.17.0.patch
