@@ -18,6 +18,14 @@
 - add support for `nvm` ([55dfe11](https://github.com/geoql/v-mapkit/commit/55dfe1142f02ae684b0cc70f1f0f6113268abb89))
 - update `.vscode` setting(s) ([d318b05](https://github.com/geoql/v-mapkit/commit/d318b0582e3bcd020d8025e58aa48f6eebf1bbee))
 
+## [1.0.2](https://github.com/geoql/v-mapkit/compare/v1.0.1...v1.0.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** upgrade every dependency to its latest release ([c43d329](https://github.com/geoql/v-mapkit/commit/c43d3298d6d0603a4a473534e250c8aab7518318))
+* **deps:** upgrade every dependency to its latest release ([4558a7d](https://github.com/geoql/v-mapkit/commit/4558a7d748397090102dfeee0d7c63ad7e83c9ea))
+
 ## [1.0.1](https://github.com/geoql/v-mapkit/compare/v1.0.0...v1.0.1) (2026-10-28)
 
 
