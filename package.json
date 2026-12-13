@@ -27,7 +27,7 @@
     "test:coverage": "pnpm --filter @geoql/v-mapkit run test:coverage",
     "prepare": "is-ci || husky",
     "update:deps": "pnpm dlx taze -I -r",
-    "doctor:check": "vue-doctor",
+    "doctor:check": "npx -y @geoql/vue-doctor@1.13.0",
     "clean:build": "rm -rf packages/*/dist apps/*/.nuxt apps/*/.output apps/*/dist",
     "test:apps": "pnpm --filter v-mapkit-docs run test && pnpm --filter mapkit-cn-app run test",
     "typecheck": "pnpm --filter @geoql/v-mapkit run type-check && pnpm --filter v-mapkit-docs run typecheck && pnpm --filter mapkit-cn-app run typecheck",

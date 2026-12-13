@@ -1,0 +1,26 @@
+diff --git a/dist/module.cjs b/dist/module.cjs
+index ca2fbfe21b024d0429e6ce804a7f0773f7d521ea..ba22e9b695e3ac9fcec6cc0788b773c73dbf74ad 100644
+--- a/dist/module.cjs
++++ b/dist/module.cjs
+@@ -1739,7 +1739,7 @@ const componentsManifestTemplate = (manifest) => {
+       const globalComponents = componentsList.filter((c) => c[2]).map((c) => c[0]);
+       const localComponents = componentsList.filter((c) => !c[2]);
+       return [
+-        "const pickExport = (mod, exportName, componentName, path) => {",
++        "const pickExport = (mod: Record<string, unknown>, exportName: string, componentName: string, path: string) => {",
+         "  const resolved = exportName === 'default' ? mod?.default : mod?.[exportName]",
+         "  if (!resolved) {",
+         '    throw new Error(`[nuxt-content] Missing export "${exportName}" for component "${componentName}" in "${path}".`)',
+diff --git a/dist/module.mjs b/dist/module.mjs
+index 47e6c4f89a8b81e233dfe94db255fdad3259a8bc..10d548feed4f2cc9011771f087a30152207b9743 100644
+--- a/dist/module.mjs
++++ b/dist/module.mjs
+@@ -1720,7 +1720,7 @@ const componentsManifestTemplate = (manifest) => {
+       const globalComponents = componentsList.filter((c) => c[2]).map((c) => c[0]);
+       const localComponents = componentsList.filter((c) => !c[2]);
+       return [
+-        "const pickExport = (mod, exportName, componentName, path) => {",
++        "const pickExport = (mod: Record<string, unknown>, exportName: string, componentName: string, path: string) => {",
+         "  const resolved = exportName === 'default' ? mod?.default : mod?.[exportName]",
+         "  if (!resolved) {",
+         '    throw new Error(`[nuxt-content] Missing export "${exportName}" for component "${componentName}" in "${path}".`)',
