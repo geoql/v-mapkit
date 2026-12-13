@@ -26,7 +26,13 @@ jobs:
         id: release
         uses: googleapis/release-please-action@v5
         with:
-          token: ${{ secrets.RELEASE_PAT }}
+          # GITHUB_TOKEN, not the PAT: a commit pushed with a personal token comes
+          # back from GitHub as unsigned (the commit API reports verified false,
+          # reason unsigned), while the same release-please run with the App token is
+          # signed by GitHub (web-flow, verified true). Checked on this org: the repos
+          # that used the App token produced verified release commits, the ones on the
+          # PAT did not.
+          token: ${{ secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
