@@ -117,3 +117,5 @@ MIT License - see [LICENSE](./packages/v-mapkit/LICENSE) for details
 ---
 
 Made with ❤️ by [GeoQL](https://github.com/geoql)
+
+<!-- keyless doctor OIDC PR check -->
