@@ -53,8 +53,10 @@ jobs:
       github.event.action != 'edited' &&
       (needs.lint-branch.result == 'success' || needs.lint-branch.result == 'skipped') &&
       (needs.lint-pr.result == 'success' || needs.lint-pr.result == 'skipped')
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/vue-doctor.yml
-    secrets: inherit
 
   nuxt-doctor:
     name: "Nuxt Doctor"
@@ -64,8 +66,10 @@ jobs:
       github.event.action != 'edited' &&
       (needs.lint-branch.result == 'success' || needs.lint-branch.result == 'skipped') &&
       (needs.lint-pr.result == 'success' || needs.lint-pr.result == 'skipped')
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/nuxt-doctor.yml
-    secrets: inherit
 
   # --- CD: deploy only on push to main (after CI passes) ---
 
