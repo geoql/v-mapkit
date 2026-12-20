@@ -219,6 +219,10 @@ jobs:
         with:
           name: mapcn-dist
           path: apps/mapkit-cn/dist/
+          # dist/_worker.js/chunks/routes/.well-known/** is a hidden route tree.
+          # upload-artifact skips dot-paths unless asked, which leaves nitro.mjs
+          # importing missing chunks and every .well-known route 500s.
+          include-hidden-files: true
           retention-days: 1
 
   build-docs:
